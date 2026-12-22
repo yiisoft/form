@@ -1,5 +1,9 @@
 # Yii Form Change Log
 
+## 1.6.1 under development
+
+- no changes in this release.
+
 ## 1.6.0 December 22, 2026
 
 - New #376: Allow `ButtonField` instances in `ButtonGroup::buttons()` (@Mister-42)
