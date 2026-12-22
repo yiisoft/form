@@ -6,18 +6,30 @@ namespace Yiisoft\Form\Field\Base;
 
 use InvalidArgumentException;
 use Yiisoft\Form\Theme\ThemeContainer;
+use Yiisoft\Form\ValidationRulesEnricherInterface;
 use Yiisoft\Html\Html;
 use Yiisoft\Html\Tag\CustomTag;
 use Yiisoft\Widget\Widget;
 
+/**
+ * @phpstan-import-type Enrichment from ValidationRulesEnricherInterface
+ */
 abstract class BaseField extends Widget
 {
     /**
-     * @psalm-var non-empty-string
+     * @var non-empty-string
      */
     protected string $containerTag = 'div';
+
+    /**
+     * @var array<string, mixed>
+     */
     protected array $containerAttributes = [];
     protected bool $useContainer = true;
+
+    /**
+     * @var Enrichment
+     */
     protected array $enrichment = [];
 
     private bool $isStartedByBegin = false;
@@ -33,6 +45,9 @@ abstract class BaseField extends Widget
         return $new;
     }
 
+    /**
+     * @param array<string, mixed> $attributes
+     */
     final public function containerAttributes(array $attributes): static
     {
         $new = clone $this;
@@ -40,6 +55,9 @@ abstract class BaseField extends Widget
         return $new;
     }
 
+    /**
+     * @param array<string, mixed> $attributes
+     */
     final public function addContainerAttributes(array $attributes): static
     {
         $new = clone $this;
@@ -90,7 +108,7 @@ abstract class BaseField extends Widget
         return $new;
     }
 
-    final public function begin(): ?string
+    final public function begin(): string
     {
         parent::begin();
         $this->isStartedByBegin = true;
@@ -141,6 +159,9 @@ abstract class BaseField extends Widget
         return '';
     }
 
+    /**
+     * @param array<string, mixed> $attributes
+     */
     protected function prepareContainerAttributes(array &$attributes): void {}
 
     final protected static function getThemeConfig(?string $theme): array

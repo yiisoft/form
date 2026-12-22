@@ -69,8 +69,7 @@ interface InputDataInterface
     /**
      * The list of validation errors for this attribute.
      *
-     * @return string[] Input validation errors.
-     * @psalm-return list<string>
+     * @return list<string> Input validation errors.
      */
     public function getValidationErrors(): array;
 }

@@ -9,6 +9,9 @@
 - Enh #392: Move `.meta-storm.xml` to the project root (@Mister-42)
 - New #399: Add `$themed` parameter to `ButtonGroup::buttonsData()` method (@Mister-42)
 - Enh #402: Remove unused `yiisoft/friendly-exception` dependency (@vjik)
+- Chg #404: Replace Psalm with PHPStan (@vjik)
+- Enh #404: Narrow `BaseField::begin()` return type from `?string` to `string` (@vjik)
+- Enh #404: Narrow `PartsField::generateContent()` return type from `?string` to `string` (@vjik)
 
 ## 1.5.2 March 20, 2026
 

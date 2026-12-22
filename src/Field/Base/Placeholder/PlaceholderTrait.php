@@ -7,7 +7,7 @@ namespace Yiisoft\Form\Field\Base\Placeholder;
 use Yiisoft\Form\Field\Base\InputData\InputDataInterface;
 
 /**
- * @psalm-require-extends \Yiisoft\Form\Field\Base\InputField
+ * @phpstan-require-extends \Yiisoft\Form\Field\Base\InputField
  */
 trait PlaceholderTrait
 {
@@ -28,6 +28,9 @@ trait PlaceholderTrait
         return $new;
     }
 
+    /**
+     * @param array<string, mixed> $attributes
+     */
     protected function preparePlaceholderInInputAttributes(array &$attributes): void
     {
         if (

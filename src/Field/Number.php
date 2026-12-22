@@ -176,7 +176,6 @@ final class Number extends InputField implements EnrichFromValidationRulesInterf
             throw new InvalidArgumentException('Number field requires a numeric, an empty string or null value.');
         }
 
-        /** @psalm-suppress MixedArgument We guess that enrichment contain correct values. */
         $inputAttributes = array_merge(
             $this->enrichment['inputAttributes'] ?? [],
             $this->getInputAttributes(),
@@ -185,6 +184,9 @@ final class Number extends InputField implements EnrichFromValidationRulesInterf
         return Html::input('number', $this->getName(), $value, $inputAttributes)->render();
     }
 
+    /**
+     * @param array<string, mixed> $attributes
+     */
     protected function prepareContainerAttributes(array &$attributes): void
     {
         $this->addValidationClassToAttributes(
@@ -194,6 +196,9 @@ final class Number extends InputField implements EnrichFromValidationRulesInterf
         );
     }
 
+    /**
+     * @param array<string, mixed> $attributes
+     */
     protected function prepareInputAttributes(array &$attributes): void
     {
         $this->preparePlaceholderInInputAttributes($attributes);

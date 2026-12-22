@@ -241,7 +241,6 @@ final class Textarea extends InputField implements
             );
         }
 
-        /** @psalm-suppress MixedArgument We guess that enrichment contain correct values. */
         $textareaAttributes = array_merge(
             $this->enrichment['inputAttributes'] ?? [],
             $this->getInputAttributes(),
@@ -253,6 +252,9 @@ final class Textarea extends InputField implements
         return Html::textarea($this->getName(), $value, $textareaAttributes)->render();
     }
 
+    /**
+     * @param array<string, mixed> $attributes
+     */
     protected function prepareContainerAttributes(array &$attributes): void
     {
         $this->addValidationClassToAttributes(
@@ -262,6 +264,9 @@ final class Textarea extends InputField implements
         );
     }
 
+    /**
+     * @param array<string, mixed> $attributes
+     */
     protected function prepareInputAttributes(array &$attributes): void
     {
         $this->preparePlaceholderInInputAttributes($attributes);

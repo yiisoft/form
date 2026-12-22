@@ -201,7 +201,6 @@ final class Telephone extends InputField implements EnrichFromValidationRulesInt
             throw new InvalidArgumentException('Telephone field requires a string or null value.');
         }
 
-        /** @psalm-suppress MixedArgument We guess that enrichment contain correct values. */
         $inputAttributes = array_merge(
             $this->enrichment['inputAttributes'] ?? [],
             $this->getInputAttributes(),
@@ -210,6 +209,9 @@ final class Telephone extends InputField implements EnrichFromValidationRulesInt
         return Html::input('tel', $this->getName(), $value, $inputAttributes)->render();
     }
 
+    /**
+     * @param array<string, mixed> $attributes
+     */
     protected function prepareContainerAttributes(array &$attributes): void
     {
         $this->addValidationClassToAttributes(
@@ -219,6 +221,9 @@ final class Telephone extends InputField implements EnrichFromValidationRulesInt
         );
     }
 
+    /**
+     * @param array<string, mixed> $attributes
+     */
     protected function prepareInputAttributes(array &$attributes): void
     {
         $this->preparePlaceholderInInputAttributes($attributes);

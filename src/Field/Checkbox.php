@@ -28,6 +28,9 @@ final class Checkbox extends InputField implements ValidationClassInterface
     private bool $enclosedByLabel = true;
     private CheckboxLabelPlacement $labelPlacement = CheckboxLabelPlacement::WRAP;
     private ?string $inputLabel = null;
+    /**
+     * @var array<string, mixed>
+     */
     private array $inputLabelAttributes = [];
     private bool $inputLabelEncode = true;
     private ?string $inputValue = null;
@@ -123,6 +126,8 @@ final class Checkbox extends InputField implements ValidationClassInterface
      * HTML attributes for the label tag.
      *
      * {@see Html::renderTagAttributes()} for details on how attributes are being rendered.
+     *
+     * @param array<string, mixed> $attributes
      */
     public function inputLabelAttributes(array $attributes): self
     {
@@ -131,6 +136,9 @@ final class Checkbox extends InputField implements ValidationClassInterface
         return $new;
     }
 
+    /**
+     * @param array<string, mixed> $attributes
+     */
     public function addInputLabelAttributes(array $attributes): self
     {
         $new = clone $this;
@@ -301,6 +309,9 @@ final class Checkbox extends InputField implements ValidationClassInterface
         return $this->getLabelPlacement() !== CheckboxLabelPlacement::DEFAULT;
     }
 
+    /**
+     * @param array<string, mixed> $attributes
+     */
     protected function prepareContainerAttributes(array &$attributes): void
     {
         $this->addValidationClassToAttributes(
@@ -310,6 +321,9 @@ final class Checkbox extends InputField implements ValidationClassInterface
         );
     }
 
+    /**
+     * @param array<string, mixed> $attributes
+     */
     protected function prepareInputAttributes(array &$attributes): void
     {
         $this->addInputValidationClassToAttributes(
@@ -329,6 +343,7 @@ final class Checkbox extends InputField implements ValidationClassInterface
             return $value ? '1' : '0';
         }
 
+        /** @phpstan-ignore cast.string (We assume that the value can be cast to string) */
         return (string) $value;
     }
 

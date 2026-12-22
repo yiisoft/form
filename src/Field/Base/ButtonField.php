@@ -15,6 +15,10 @@ abstract class ButtonField extends PartsField
     use FieldContentTrait;
 
     private ?Button $button = null;
+
+    /**
+     * @var array<string, mixed>
+     */
     private array $buttonAttributes = [];
 
     final public function button(?Button $button): static
@@ -24,6 +28,9 @@ abstract class ButtonField extends PartsField
         return $new;
     }
 
+    /**
+     * @param array<string, mixed> $attributes
+     */
     final public function buttonAttributes(array $attributes): static
     {
         $new = clone $this;
@@ -31,6 +38,9 @@ abstract class ButtonField extends PartsField
         return $new;
     }
 
+    /**
+     * @param array<string, mixed> $attributes
+     */
     final public function addButtonAttributes(array $attributes): static
     {
         $new = clone $this;

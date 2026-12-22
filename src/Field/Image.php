@@ -16,6 +16,9 @@ use Yiisoft\Html\Html;
  */
 final class Image extends PartsField
 {
+    /**
+     * @var array<string, mixed>
+     */
     private array $inputAttributes = [];
 
     /**
@@ -125,6 +128,9 @@ final class Image extends PartsField
         return $new;
     }
 
+    /**
+     * @param array<string, mixed> $attributes
+     */
     public function inputAttributes(array $attributes): self
     {
         $new = clone $this;
@@ -132,6 +138,9 @@ final class Image extends PartsField
         return $new;
     }
 
+    /**
+     * @param array<string, mixed> $attributes
+     */
     public function addInputAttributes(array $attributes): self
     {
         $new = clone $this;

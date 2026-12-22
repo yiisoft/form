@@ -206,7 +206,6 @@ final class Password extends InputField implements
             throw new InvalidArgumentException('Password field requires a string or null value.');
         }
 
-        /** @psalm-suppress MixedArgument We guess that enrichment contain correct values. */
         $inputAttributes = array_merge(
             $this->enrichment['inputAttributes'] ?? [],
             $this->getInputAttributes(),
@@ -215,6 +214,9 @@ final class Password extends InputField implements
         return Html::passwordInput($this->getName(), $value, $inputAttributes)->render();
     }
 
+    /**
+     * @param array<string, mixed> $attributes
+     */
     protected function prepareContainerAttributes(array &$attributes): void
     {
         $this->addValidationClassToAttributes(
@@ -224,6 +226,9 @@ final class Password extends InputField implements
         );
     }
 
+    /**
+     * @param array<string, mixed> $attributes
+     */
     protected function prepareInputAttributes(array &$attributes): void
     {
         $this->preparePlaceholderInInputAttributes($attributes);
