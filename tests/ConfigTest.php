@@ -78,9 +78,7 @@ final class ConfigTest extends TestCase
 
     private function getBootstrapList(?array $params = null): array
     {
-        if ($params === null) {
-            $params = $this->getParams();
-        }
+        $params ??= $this->getParams();
         return require dirname(__DIR__) . '/config/bootstrap.php';
     }
 
