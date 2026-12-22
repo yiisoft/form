@@ -30,6 +30,10 @@ final class RadioList extends PartsField implements ValidationClassInterface
     use ValidationClassTrait;
 
     private RadioListWidget $widget;
+
+    /**
+     * @var array<string, mixed>
+     */
     private array $radioAttributes = [];
 
     public function __construct()
@@ -44,6 +48,9 @@ final class RadioList extends PartsField implements ValidationClassInterface
         return $new;
     }
 
+    /**
+     * @param array<string, mixed> $attributes
+     */
     public function radioWrapAttributes(array $attributes): self
     {
         $new = clone $this;
@@ -65,6 +72,9 @@ final class RadioList extends PartsField implements ValidationClassInterface
         return $new;
     }
 
+    /**
+     * @param array<string, mixed> $attributes
+     */
     public function radioAttributes(array $attributes): self
     {
         $new = clone $this;
@@ -72,6 +82,9 @@ final class RadioList extends PartsField implements ValidationClassInterface
         return $new;
     }
 
+    /**
+     * @param array<string, mixed> $attributes
+     */
     public function addRadioAttributes(array $attributes): self
     {
         $new = clone $this;
@@ -79,6 +92,9 @@ final class RadioList extends PartsField implements ValidationClassInterface
         return $new;
     }
 
+    /**
+     * @param array<string, mixed> $attributes
+     */
     public function radioLabelAttributes(array $attributes): self
     {
         $new = clone $this;
@@ -86,6 +102,9 @@ final class RadioList extends PartsField implements ValidationClassInterface
         return $new;
     }
 
+    /**
+     * @param array<string, mixed> $attributes
+     */
     public function addRadioLabelAttributes(array $attributes): self
     {
         $new = clone $this;
@@ -101,7 +120,7 @@ final class RadioList extends PartsField implements ValidationClassInterface
     }
 
     /**
-     * @param array[] $attributes
+     * @param array<array<string, mixed>> $attributes
      */
     public function individualInputAttributes(array $attributes): self
     {
@@ -111,7 +130,7 @@ final class RadioList extends PartsField implements ValidationClassInterface
     }
 
     /**
-     * @param array[] $attributes
+     * @param array<array<string, mixed>> $attributes
      */
     public function addIndividualInputAttributes(array $attributes): self
     {
@@ -204,7 +223,7 @@ final class RadioList extends PartsField implements ValidationClassInterface
     }
 
     /**
-     * @psalm-param Closure(RadioItem):string|null $formatter
+     * @param Closure(RadioItem):string|null $formatter
      */
     public function itemFormatter(?Closure $formatter): self
     {
@@ -232,7 +251,7 @@ final class RadioList extends PartsField implements ValidationClassInterface
                 '"RadioList" field requires a string, Stringable, numeric, bool or null value.',
             );
         }
-        /** @psalm-var Stringable|scalar $value */
+        /** @var Stringable|scalar $value */
 
         $radioAttributes = $this->radioAttributes;
         $this->addInputValidationClassToAttributes(
@@ -270,6 +289,9 @@ final class RadioList extends PartsField implements ValidationClassInterface
             ->render();
     }
 
+    /**
+     * @param array<string, mixed> $attributes
+     */
     protected function prepareContainerAttributes(array &$attributes): void
     {
         $this->addValidationClassToAttributes(

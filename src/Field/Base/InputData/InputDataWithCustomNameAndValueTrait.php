@@ -7,7 +7,7 @@ namespace Yiisoft\Form\Field\Base\InputData;
 use Yiisoft\Form\PureField\InputData;
 
 /**
- * @psalm-type PrepareValueCallback = callable(mixed): mixed
+ * @phpstan-type PrepareValueCallback = callable(mixed): mixed
  */
 trait InputDataWithCustomNameAndValueTrait
 {
@@ -18,7 +18,7 @@ trait InputDataWithCustomNameAndValueTrait
     private mixed $customValue = null;
 
     /**
-     * @psalm-var PrepareValueCallback|null
+     * @var PrepareValueCallback|null
      */
     private mixed $prepareValueCallback = null;
 
@@ -48,7 +48,7 @@ trait InputDataWithCustomNameAndValueTrait
     }
 
     /**
-     * @psalm-param PrepareValueCallback|null $callback
+     * @param PrepareValueCallback|null $callback
      */
     final public function prepareValue(?callable $callback): static
     {

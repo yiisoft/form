@@ -17,7 +17,7 @@ trait FieldContentTrait
     private bool $doubleEncodeContent = true;
 
     /**
-     * @psalm-var array<array-key, string|Stringable>
+     * @var array<array-key, string|Stringable>
      */
     private array $content = [];
 

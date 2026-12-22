@@ -19,9 +19,13 @@ final class Hint extends Widget
     use InputDataTrait;
 
     /**
-     * @psalm-var non-empty-string
+     * @var non-empty-string
      */
     private string $tag = 'div';
+
+    /**
+     * @var array<string, mixed>
+     */
     private array $attributes = [];
 
     private string|Stringable|null $content = null;
@@ -44,6 +48,9 @@ final class Hint extends Widget
         return $new;
     }
 
+    /**
+     * @param array<string, mixed> $attributes
+     */
     public function attributes(array $attributes): self
     {
         $new = clone $this;
@@ -51,6 +58,9 @@ final class Hint extends Widget
         return $new;
     }
 
+    /**
+     * @param array<string, mixed> $attributes
+     */
     public function addAttributes(array $attributes): self
     {
         $new = clone $this;

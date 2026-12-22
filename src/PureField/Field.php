@@ -34,18 +34,18 @@ use Yiisoft\Form\Field\Time;
 use Yiisoft\Form\Field\Url;
 
 /**
- * @psalm-import-type Errors from ErrorSummary
- *
- * @psalm-suppress ClassMustBeFinal We allow to extend this class to add custom fields.
+ * @phpstan-import-type Errors from ErrorSummary
  */
 class Field
 {
     /**
      * @var string|null
-     * @psalm-suppress MissingClassConstType
      */
     protected const DEFAULT_THEME = null;
 
+    /**
+     * @param array<string, mixed> $config
+     */
     final public static function button(?string $content = null, array $config = [], ?string $theme = null): Button
     {
         $field = Button::widget(config: $config, theme: $theme ?? static::DEFAULT_THEME);
@@ -57,11 +57,17 @@ class Field
         return $field;
     }
 
+    /**
+     * @param array<string, mixed> $config
+     */
     final public static function buttonGroup(array $config = [], ?string $theme = null): ButtonGroup
     {
         return ButtonGroup::widget(config: $config, theme: $theme ?? static::DEFAULT_THEME);
     }
 
+    /**
+     * @param array<string, mixed> $config
+     */
     final public static function checkbox(
         ?string $name = null,
         mixed $value = null,
@@ -72,6 +78,9 @@ class Field
             ->inputData(new InputData($name, $value));
     }
 
+    /**
+     * @param array<string, mixed> $config
+     */
     final public static function checkboxList(
         ?string $name = null,
         mixed $value = null,
@@ -82,6 +91,9 @@ class Field
             ->inputData(new InputData($name, $value));
     }
 
+    /**
+     * @param array<string, mixed> $config
+     */
     final public static function color(
         ?string $name = null,
         mixed $value = null,
@@ -92,6 +104,9 @@ class Field
             ->inputData(new InputData($name, $value));
     }
 
+    /**
+     * @param array<string, mixed> $config
+     */
     final public static function date(
         ?string $name = null,
         mixed $value = null,
@@ -102,6 +117,9 @@ class Field
             ->inputData(new InputData($name, $value));
     }
 
+    /**
+     * @param array<string, mixed> $config
+     */
     final public static function dateTimeLocal(
         ?string $name = null,
         mixed $value = null,
@@ -112,6 +130,9 @@ class Field
             ->inputData(new InputData($name, $value));
     }
 
+    /**
+     * @param array<string, mixed> $config
+     */
     final public static function email(
         ?string $name = null,
         mixed $value = null,
@@ -123,7 +144,8 @@ class Field
     }
 
     /**
-     * @psalm-param Errors $errors
+     * @param Errors $errors
+     * @param array<string, mixed> $config
      */
     final public static function errorSummary(
         array $errors = [],
@@ -133,11 +155,17 @@ class Field
         return ErrorSummary::widget(config: $config, theme: $theme ?? static::DEFAULT_THEME)->errors($errors);
     }
 
+    /**
+     * @param array<string, mixed> $config
+     */
     final public static function fieldset(array $config = [], ?string $theme = null): Fieldset
     {
         return Fieldset::widget(config: $config, theme: $theme ?? static::DEFAULT_THEME);
     }
 
+    /**
+     * @param array<string, mixed> $config
+     */
     final public static function file(
         ?string $name = null,
         mixed $value = null,
@@ -148,6 +176,9 @@ class Field
             ->inputData(new InputData($name, $value));
     }
 
+    /**
+     * @param array<string, mixed> $config
+     */
     final public static function hidden(
         ?string $name = null,
         mixed $value = null,
@@ -158,6 +189,9 @@ class Field
             ->inputData(new InputData($name, $value));
     }
 
+    /**
+     * @param array<string, mixed> $config
+     */
     final public static function image(?string $url = null, array $config = [], ?string $theme = null): Image
     {
         $field = Image::widget(config: $config, theme: $theme ?? static::DEFAULT_THEME);
@@ -169,6 +203,9 @@ class Field
         return $field;
     }
 
+    /**
+     * @param array<string, mixed> $config
+     */
     final public static function number(
         ?string $name = null,
         mixed $value = null,
@@ -179,6 +216,9 @@ class Field
             ->inputData(new InputData($name, $value));
     }
 
+    /**
+     * @param array<string, mixed> $config
+     */
     final public static function password(
         ?string $name = null,
         mixed $value = null,
@@ -189,6 +229,9 @@ class Field
             ->inputData(new InputData($name, $value));
     }
 
+    /**
+     * @param array<string, mixed> $config
+     */
     final public static function radioList(
         ?string $name = null,
         mixed $value = null,
@@ -199,6 +242,9 @@ class Field
             ->inputData(new InputData($name, $value));
     }
 
+    /**
+     * @param array<string, mixed> $config
+     */
     final public static function range(
         ?string $name = null,
         mixed $value = null,
@@ -209,6 +255,9 @@ class Field
             ->inputData(new InputData($name, $value));
     }
 
+    /**
+     * @param array<string, mixed> $config
+     */
     final public static function resetButton(
         ?string $content = null,
         array $config = [],
@@ -223,6 +272,9 @@ class Field
         return $field;
     }
 
+    /**
+     * @param array<string, mixed> $config
+     */
     final public static function select(
         ?string $name = null,
         mixed $value = null,
@@ -233,6 +285,9 @@ class Field
             ->inputData(new InputData($name, $value));
     }
 
+    /**
+     * @param array<string, mixed> $config
+     */
     final public static function submitButton(
         ?string $content = null,
         array $config = [],
@@ -247,6 +302,9 @@ class Field
         return $field;
     }
 
+    /**
+     * @param array<string, mixed> $config
+     */
     final public static function telephone(
         ?string $name = null,
         mixed $value = null,
@@ -257,6 +315,9 @@ class Field
             ->inputData(new InputData($name, $value));
     }
 
+    /**
+     * @param array<string, mixed> $config
+     */
     final public static function text(
         ?string $name = null,
         mixed $value = null,
@@ -267,6 +328,9 @@ class Field
             ->inputData(new InputData($name, $value));
     }
 
+    /**
+     * @param array<string, mixed> $config
+     */
     final public static function textarea(
         ?string $name = null,
         mixed $value = null,
@@ -277,6 +341,9 @@ class Field
             ->inputData(new InputData($name, $value));
     }
 
+    /**
+     * @param array<string, mixed> $config
+     */
     final public static function time(
         ?string $name = null,
         mixed $value = null,
@@ -287,6 +354,9 @@ class Field
             ->inputData(new InputData($name, $value));
     }
 
+    /**
+     * @param array<string, mixed> $config
+     */
     final public static function url(
         ?string $name = null,
         mixed $value = null,
@@ -297,16 +367,25 @@ class Field
             ->inputData(new InputData($name, $value));
     }
 
+    /**
+     * @param array<string, mixed> $config
+     */
     final public static function label(?string $content = null, array $config = [], ?string $theme = null): Label
     {
         return Label::widget(config: $config, theme: $theme ?? static::DEFAULT_THEME)->content($content);
     }
 
+    /**
+     * @param array<string, mixed> $config
+     */
     final public static function hint(?string $content = null, array $config = [], ?string $theme = null): Hint
     {
         return Hint::widget(config: $config, theme: $theme ?? static::DEFAULT_THEME)->content($content);
     }
 
+    /**
+     * @param array<string, mixed> $config
+     */
     final public static function error(?string $message = null, array $config = [], ?string $theme = null): Error
     {
         return Error::widget(config: $config, theme: $theme ?? static::DEFAULT_THEME)->message($message);

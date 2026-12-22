@@ -16,7 +16,19 @@ use function is_array;
 final class Theme
 {
     /**
-     * @param array[] $fieldConfigs
+     * @param array<string, mixed> $containerAttributes
+     * @param string|string[]|null $containerClass
+     * @param array<string, mixed> $inputAttributes
+     * @param string|string[]|null $inputClass
+     * @param array<string, mixed> $inputContainerAttributes
+     * @param string|string[]|null $inputContainerClass
+     * @param string|string[]|null $labelClass
+     * @param array<string, mixed> $labelConfig
+     * @param string|string[]|null $hintClass
+     * @param array<string, mixed> $hintConfig
+     * @param string|string[]|null $errorClass
+     * @param array<string, mixed> $errorConfig
+     * @param array<string, array<string, mixed>> $fieldConfigs
      */
     public function __construct(
         private ?string $containerTag = null,
@@ -58,23 +70,34 @@ final class Theme
         }
     }
 
+    /**
+     * @return array<string, mixed>
+     */
     public function getLabelConfig(): array
     {
         return $this->labelConfig;
     }
 
+    /**
+     * @return array<string, mixed>
+     */
     public function getHintConfig(): array
     {
         return $this->hintConfig;
     }
 
+    /**
+     * @return array<string, mixed>
+     */
     public function getErrorConfig(): array
     {
         return $this->errorConfig;
     }
 
     /**
-     * @psalm-param class-string $class
+     * @param class-string $class
+     *
+     * @return array<string, mixed>
      */
     public function getFieldConfig(string $class): array
     {

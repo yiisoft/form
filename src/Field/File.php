@@ -24,6 +24,9 @@ final class File extends InputField implements EnrichFromValidationRulesInterfac
     use ValidationClassTrait;
 
     private bool|float|int|string|Stringable|null $uncheckValue = null;
+    /**
+     * @var array<string, mixed>
+     */
     private array $uncheckInputAttributes = [];
 
     /**
@@ -136,6 +139,9 @@ final class File extends InputField implements EnrichFromValidationRulesInterfac
         return $new;
     }
 
+    /**
+     * @param array<string, mixed> $attributes
+     */
     public function uncheckInputAttributes(array $attributes): self
     {
         $new = clone $this;
@@ -143,6 +149,9 @@ final class File extends InputField implements EnrichFromValidationRulesInterfac
         return $new;
     }
 
+    /**
+     * @param array<string, mixed> $attributes
+     */
     public function addUncheckInputAttributes(array $attributes): self
     {
         $new = clone $this;
@@ -162,7 +171,6 @@ final class File extends InputField implements EnrichFromValidationRulesInterfac
 
     protected function generateInput(): string
     {
-        /** @psalm-suppress MixedArgument We guess that enrichment contain correct values. */
         $inputAttributes = array_merge(
             $this->enrichment['inputAttributes'] ?? [],
             $this->getInputAttributes(),
@@ -179,6 +187,9 @@ final class File extends InputField implements EnrichFromValidationRulesInterfac
         return $tag->render();
     }
 
+    /**
+     * @param array<string, mixed> $attributes
+     */
     protected function prepareContainerAttributes(array &$attributes): void
     {
         $this->addValidationClassToAttributes(
@@ -188,6 +199,9 @@ final class File extends InputField implements EnrichFromValidationRulesInterfac
         );
     }
 
+    /**
+     * @param array<string, mixed> $attributes
+     */
     protected function prepareInputAttributes(array &$attributes): void
     {
         $this->addInputValidationClassToAttributes(

@@ -17,6 +17,9 @@ final class Label extends Widget
 {
     use InputDataTrait;
 
+    /**
+     * @var array<string, mixed>
+     */
     private array $attributes = [];
 
     private bool $setFor = true;
@@ -28,6 +31,9 @@ final class Label extends Widget
 
     private bool $encode = true;
 
+    /**
+     * @param array<string, mixed> $attributes
+     */
     public function attributes(array $attributes): self
     {
         $new = clone $this;
@@ -35,6 +41,9 @@ final class Label extends Widget
         return $new;
     }
 
+    /**
+     * @param array<string, mixed> $attributes
+     */
     public function addAttributes(array $attributes): self
     {
         $new = clone $this;

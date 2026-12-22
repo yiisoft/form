@@ -217,7 +217,6 @@ final class Text extends InputField implements EnrichFromValidationRulesInterfac
             throw new InvalidArgumentException('Text field requires a string or null value.');
         }
 
-        /** @psalm-suppress MixedArgument We guess that enrichment contain correct values. */
         $inputAttributes = array_merge(
             $this->enrichment['inputAttributes'] ?? [],
             $this->getInputAttributes(),
@@ -226,6 +225,9 @@ final class Text extends InputField implements EnrichFromValidationRulesInterfac
         return Html::textInput($this->getName(), $value, $inputAttributes)->render();
     }
 
+    /**
+     * @param array<string, mixed> $attributes
+     */
     protected function prepareContainerAttributes(array &$attributes): void
     {
         $this->addValidationClassToAttributes(
@@ -235,6 +237,9 @@ final class Text extends InputField implements EnrichFromValidationRulesInterfac
         );
     }
 
+    /**
+     * @param array<string, mixed> $attributes
+     */
     protected function prepareInputAttributes(array &$attributes): void
     {
         $this->preparePlaceholderInInputAttributes($attributes);

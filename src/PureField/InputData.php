@@ -16,9 +16,7 @@ use Yiisoft\Form\Field\Base\InputData\InputDataInterface;
 final class InputData implements InputDataInterface
 {
     /**
-     * @param string[] $validationErrors
-     *
-     * @psalm-param list<string> $validationErrors
+     * @param list<string> $validationErrors
      */
     public function __construct(
         private readonly ?string $name = null,

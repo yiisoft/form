@@ -30,9 +30,12 @@ final class Range extends InputField implements EnrichFromValidationRulesInterfa
     private bool $showOutput = false;
 
     /**
-     * @psalm-var non-empty-string
+     * @var non-empty-string
      */
     private string $outputTag = 'span';
+    /**
+     * @var array<string, mixed>
+     */
     private array $outputAttributes = [];
 
     /**
@@ -172,6 +175,9 @@ final class Range extends InputField implements EnrichFromValidationRulesInterfa
         return $new;
     }
 
+    /**
+     * @param array<string, mixed> $attributes
+     */
     public function outputAttributes(array $attributes): self
     {
         $new = clone $this;
@@ -179,6 +185,9 @@ final class Range extends InputField implements EnrichFromValidationRulesInterfa
         return $new;
     }
 
+    /**
+     * @param array<string, mixed> $attributes
+     */
     public function addOutputAttributes(array $attributes): self
     {
         $new = clone $this;
@@ -204,7 +213,6 @@ final class Range extends InputField implements EnrichFromValidationRulesInterfa
             throw new InvalidArgumentException('Range field requires a string, numeric or null value.');
         }
 
-        /** @psalm-suppress MixedArgument We guess that enrichment contain correct values. */
         $inputAttributes = array_merge(
             $this->enrichment['inputAttributes'] ?? [],
             $this->getInputAttributes(),
@@ -221,6 +229,9 @@ final class Range extends InputField implements EnrichFromValidationRulesInterfa
         return $tag->render();
     }
 
+    /**
+     * @param array<string, mixed> $attributes
+     */
     protected function prepareContainerAttributes(array &$attributes): void
     {
         $this->addValidationClassToAttributes(
@@ -230,6 +241,9 @@ final class Range extends InputField implements EnrichFromValidationRulesInterfa
         );
     }
 
+    /**
+     * @param array<string, mixed> $attributes
+     */
     protected function prepareInputAttributes(array &$attributes): void
     {
         $this->addInputValidationClassToAttributes(

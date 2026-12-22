@@ -18,7 +18,7 @@ use function count;
  * Represent a field validation error (if there are several errors, the first one is used). If field is no validation
  * error, field part will be hidden.
  *
- * @psalm-type MessageCallback = callable(string, InputDataInterface): string
+ * @phpstan-type MessageCallback = callable(string, InputDataInterface): string
  */
 final class Error extends Widget
 {
@@ -27,9 +27,13 @@ final class Error extends Widget
     private bool $onlyFirst = false;
 
     /**
-     * @psalm-var non-empty-string
+     * @var non-empty-string
      */
     private string $tag = 'div';
+
+    /**
+     * @var array<string, mixed>
+     */
     private array $attributes = [];
 
     private bool $encode = true;
@@ -42,23 +46,30 @@ final class Error extends Widget
      * @var non-empty-string|null
      */
     private ?string $headerTag = 'div';
+
+    /**
+     * @var array<string, mixed>
+     */
     private array $headerAttributes = [];
     private bool $headerEncode = true;
 
     /**
-     * @psalm-var non-empty-string
+     * @var non-empty-string
      */
     private ?string $errorTag = null;
+
+    /**
+     * @var array<string, mixed>
+     */
     private array $errorAttributes = [];
 
     /**
-     * @psalm-var array<array-key,string>|null
+     * @var array<array-key,string>|null
      */
     private ?array $messages = null;
 
     /**
-     * @var callable|null
-     * @psalm-var MessageCallback|null
+     * @var MessageCallback|null
      */
     private $messageCallback = null;
 
@@ -85,6 +96,9 @@ final class Error extends Widget
         return $new;
     }
 
+    /**
+     * @param array<string, mixed> $attributes
+     */
     public function attributes(array $attributes): self
     {
         $new = clone $this;
@@ -92,6 +106,9 @@ final class Error extends Widget
         return $new;
     }
 
+    /**
+     * @param array<string, mixed> $attributes
+     */
     public function addAttributes(array $attributes): self
     {
         $new = clone $this;
@@ -175,6 +192,9 @@ final class Error extends Widget
         return $new;
     }
 
+    /**
+     * @param array<string, mixed> $attributes
+     */
     public function headerAttributes(array $attributes): self
     {
         $new = clone $this;
@@ -182,6 +202,9 @@ final class Error extends Widget
         return $new;
     }
 
+    /**
+     * @param array<string, mixed> $attributes
+     */
     public function addHeaderAttributes(array $attributes): self
     {
         $new = clone $this;
@@ -215,6 +238,9 @@ final class Error extends Widget
         return $new;
     }
 
+    /**
+     * @param array<string, mixed> $attributes
+     */
     public function errorAttributes(array $attributes): self
     {
         $new = clone $this;
@@ -222,6 +248,9 @@ final class Error extends Widget
         return $new;
     }
 
+    /**
+     * @param array<string, mixed> $attributes
+     */
     public function addErrorAttributes(array $attributes): self
     {
         $new = clone $this;
@@ -242,7 +271,7 @@ final class Error extends Widget
     /**
      * Callback that will be called to obtain an error message.
      *
-     * @psalm-param MessageCallback|null $callback
+     * @param MessageCallback|null $callback
      */
     public function messageCallback(?callable $callback): self
     {

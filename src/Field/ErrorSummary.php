@@ -15,19 +15,27 @@ use function array_slice;
 use const ARRAY_FILTER_USE_KEY;
 
 /**
- * @psalm-type Errors = array<string,list<string>>
+ * @phpstan-type Errors = array<string,list<string>>
  */
 final class ErrorSummary extends BaseField
 {
     /**
-     * @psalm-var Errors
+     * @var Errors
      */
     private array $errors = [];
     private bool $encode = true;
     private bool $onlyFirst = false;
+
+    /**
+     * @var string[]
+     */
     private array $onlyProperties = [];
 
     private string $footer = '';
+
+    /**
+     * @var array<string, mixed>
+     */
     private array $footerAttributes = [];
 
     /**
@@ -36,12 +44,19 @@ final class ErrorSummary extends BaseField
     private ?string $headerTag = 'div';
     private string $header = '';
     private bool $headerEncode = true;
+
+    /**
+     * @var array<string, mixed>
+     */
     private array $headerAttributes = [];
 
+    /**
+     * @var array<string, mixed>
+     */
     private array $listAttributes = [];
 
     /**
-     * @psalm-param Errors $errors
+     * @param Errors $errors
      */
     public function errors(array $errors): self
     {
@@ -70,7 +85,7 @@ final class ErrorSummary extends BaseField
     /**
      * Specific properties to be filtered out when rendering the error summary.
      *
-     * @param array $names The property names to be included in error summary.
+     * @param string ...$names The property names to be included in error summary.
      */
     public function onlyProperties(string ...$names): self
     {
@@ -102,7 +117,7 @@ final class ErrorSummary extends BaseField
     /**
      * Set footer attributes for the error summary.
      *
-     * @param array $values Attribute values indexed by attribute names.
+     * @param array<string, mixed> $values Attribute values indexed by attribute names.
      *
      * See {@see Html::renderTagAttributes} for details on how attributes are being rendered.
      */
@@ -152,7 +167,7 @@ final class ErrorSummary extends BaseField
     /**
      * Set header attributes for the error summary.
      *
-     * @param array $values Attribute values indexed by attribute names.
+     * @param array<string, mixed> $values Attribute values indexed by attribute names.
      *
      * See {@see Html::renderTagAttributes} for details on how attributes are being rendered.
      */
@@ -166,7 +181,7 @@ final class ErrorSummary extends BaseField
     /**
      * Set errors list container attributes.
      *
-     * @param array $attributes Attribute values indexed by attribute names.
+     * @param array<string, mixed> $attributes Attribute values indexed by attribute names.
      *
      * See {@see Html::renderTagAttributes} for details on how attributes are being rendered.
      */

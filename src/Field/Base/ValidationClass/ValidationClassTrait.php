@@ -8,7 +8,7 @@ use Yiisoft\Form\Field\Base\InputData\InputDataInterface;
 use Yiisoft\Html\Html;
 
 /**
- * @psalm-require-extends \Yiisoft\Form\Field\Base\PartsField
+ * @phpstan-require-extends \Yiisoft\Form\Field\Base\PartsField
  */
 trait ValidationClassTrait
 {
@@ -57,6 +57,9 @@ trait ValidationClassTrait
         return $new;
     }
 
+    /**
+     * @param array<string, mixed> $attributes
+     */
     protected function addValidationClassToAttributes(
         array &$attributes,
         InputDataInterface $inputData,
@@ -71,6 +74,9 @@ trait ValidationClassTrait
         );
     }
 
+    /**
+     * @param array<string, mixed> $attributes
+     */
     protected function addInputValidationClassToAttributes(
         array &$attributes,
         InputDataInterface $inputData,
@@ -85,6 +91,9 @@ trait ValidationClassTrait
         );
     }
 
+    /**
+     * @param array<string, mixed> $attributes
+     */
     private function addClassesToAttributes(
         array &$attributes,
         InputDataInterface $inputData,

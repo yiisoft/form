@@ -18,9 +18,6 @@ use function sprintf;
 
 abstract class PartsField extends BaseField
 {
-    /**
-     * @psalm-suppress MissingClassConstType
-     */
     private const BUILTIN_TOKENS = [
         '{input}',
         '{label}',
@@ -35,35 +32,65 @@ abstract class PartsField extends BaseField
     protected ?bool $hideLabel = null;
 
     /**
-     * @psalm-var non-empty-string|null
+     * @var non-empty-string|null
      */
     protected ?string $inputContainerTag = null;
+
+    /**
+     * @var array<string, mixed>
+     */
     protected array $inputContainerAttributes = [];
 
     protected string|Stringable $beforeInput = '';
     protected string|Stringable $afterInput = '';
 
     /**
-     * @var string[]|Stringable[]
-     * @psalm-var array<non-empty-string,string|Stringable>
+     * @var array<non-empty-string,string|Stringable>
      */
     private array $extraTokens = [];
 
     private bool $replaceLabelAttributes = false;
     private bool $replaceLabelClass = false;
+
+    /**
+     * @var array<string, mixed>
+     */
     private array $labelAttributes = [];
+
+    /**
+     * @var array<string, mixed>
+     */
     private array $labelConfig = [];
 
     private bool $replaceHintAttributes = false;
     private bool $replaceHintClass = false;
+
+    /**
+     * @var array<string, mixed>
+     */
     private array $hintAttributes = [];
+
+    /**
+     * @var array<string, mixed>
+     */
     private array $hintConfig = [];
 
     private bool $replaceErrorAttributes = false;
     private bool $replaceErrorClass = false;
+
+    /**
+     * @var array<string, mixed>
+     */
     private array $errorAttributes = [];
+
+    /**
+     * @var array<string, mixed>
+     */
     private array $errorConfig = [];
 
+    /**
+     * @param array<array-key, mixed> $tokens
+     */
     final public function tokens(array $tokens): static
     {
         $new = clone $this;
@@ -146,6 +173,9 @@ abstract class PartsField extends BaseField
         return $new;
     }
 
+    /**
+     * @param array<string, mixed> $attributes
+     */
     final public function inputContainerAttributes(array $attributes): static
     {
         $new = clone $this;
@@ -153,6 +183,9 @@ abstract class PartsField extends BaseField
         return $new;
     }
 
+    /**
+     * @param array<string, mixed> $attributes
+     */
     final public function addInputContainerAttributes(array $attributes): static
     {
         $new = clone $this;
@@ -198,6 +231,9 @@ abstract class PartsField extends BaseField
         return $new;
     }
 
+    /**
+     * @param array<string, mixed> $config
+     */
     final public function labelConfig(array $config): static
     {
         $new = clone $this;
@@ -205,6 +241,9 @@ abstract class PartsField extends BaseField
         return $new;
     }
 
+    /**
+     * @param array<string, mixed> $attributes
+     */
     final public function labelAttributes(array $attributes): static
     {
         $new = clone $this;
@@ -213,6 +252,9 @@ abstract class PartsField extends BaseField
         return $new;
     }
 
+    /**
+     * @param array<string, mixed> $attributes
+     */
     final public function addLabelAttributes(array $attributes): static
     {
         $new = clone $this;
@@ -264,6 +306,9 @@ abstract class PartsField extends BaseField
         return $new;
     }
 
+    /**
+     * @param array<string, mixed> $config
+     */
     final public function hintConfig(array $config): static
     {
         $new = clone $this;
@@ -271,6 +316,9 @@ abstract class PartsField extends BaseField
         return $new;
     }
 
+    /**
+     * @param array<string, mixed> $attributes
+     */
     final public function hintAttributes(array $attributes): static
     {
         $new = clone $this;
@@ -279,6 +327,9 @@ abstract class PartsField extends BaseField
         return $new;
     }
 
+    /**
+     * @param array<string, mixed> $attributes
+     */
     final public function addHintAttributes(array $attributes): static
     {
         $new = clone $this;
@@ -330,6 +381,9 @@ abstract class PartsField extends BaseField
         return $new;
     }
 
+    /**
+     * @param array<string, mixed> $config
+     */
     final public function errorConfig(array $config): static
     {
         $new = clone $this;
@@ -337,6 +391,9 @@ abstract class PartsField extends BaseField
         return $new;
     }
 
+    /**
+     * @param array<string, mixed> $attributes
+     */
     final public function errorAttributes(array $attributes): static
     {
         $new = clone $this;
@@ -345,6 +402,9 @@ abstract class PartsField extends BaseField
         return $new;
     }
 
+    /**
+     * @param array<string, mixed> $attributes
+     */
     final public function addErrorAttributes(array $attributes): static
     {
         $new = clone $this;
@@ -431,7 +491,7 @@ abstract class PartsField extends BaseField
         return $error->render();
     }
 
-    final protected function generateContent(): ?string
+    final protected function generateContent(): string
     {
         $parts = [
             '{input}' => $this->generateInputContainerBegin()
@@ -489,7 +549,7 @@ abstract class PartsField extends BaseField
     }
 
     /**
-     * @psalm-param array<non-empty-string, string> $parts
+     * @param array<non-empty-string, string> $parts
      */
     private function makeContent(string $template, array $parts): string
     {
@@ -530,7 +590,7 @@ abstract class PartsField extends BaseField
             if ($this->replaceLabelAttributes) {
                 $label = $label->attributes($labelAttributes);
             } else {
-                /** @psalm-var array<array-key,string|null>|string|null $class */
+                /** @var array<array-key,string|null>|string|null $class */
                 $class = $this->labelAttributes['class'] ?? null;
                 unset($labelAttributes['class']);
 
@@ -556,7 +616,7 @@ abstract class PartsField extends BaseField
             if ($this->replaceHintAttributes) {
                 $hint = $hint->attributes($hintAttributes);
             } else {
-                /** @psalm-var array<array-key,string|null>|string|null $class */
+                /** @var array<array-key,string|null>|string|null $class */
                 $class = $this->hintAttributes['class'] ?? null;
                 unset($hintAttributes['class']);
 
@@ -582,7 +642,7 @@ abstract class PartsField extends BaseField
             if ($this->replaceErrorAttributes) {
                 $error = $error->attributes($errorAttributes);
             } else {
-                /** @psalm-var array<array-key,string|null>|string|null $class */
+                /** @var array<array-key,string|null>|string|null $class */
                 $class = $this->errorAttributes['class'] ?? null;
                 unset($errorAttributes['class']);
 
@@ -600,7 +660,7 @@ abstract class PartsField extends BaseField
     }
 
     /**
-     * @psalm-assert non-empty-string $token
+     * @phpstan-assert non-empty-string $token
      */
     private function validateToken(string $token): void
     {

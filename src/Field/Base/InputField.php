@@ -18,6 +18,9 @@ abstract class InputField extends PartsField
     protected ?string $inputIdFromTag = null;
     protected bool $shouldSetInputId = true;
 
+    /**
+     * @var array<string, mixed>
+     */
     protected array $inputAttributes = [];
 
     /**
@@ -47,6 +50,9 @@ abstract class InputField extends PartsField
         return $new;
     }
 
+    /**
+     * @param array<string, mixed> $attributes
+     */
     final public function inputAttributes(array $attributes): static
     {
         $new = clone $this;
@@ -54,6 +60,9 @@ abstract class InputField extends PartsField
         return $new;
     }
 
+    /**
+     * @param array<string, mixed> $attributes
+     */
     final public function addInputAttributes(array $attributes): static
     {
         $new = clone $this;
@@ -85,6 +94,9 @@ abstract class InputField extends PartsField
         return $new;
     }
 
+    /**
+     * @return array<string, mixed>
+     */
     final protected function getInputAttributes(): array
     {
         $attributes = $this->inputAttributes;
@@ -96,10 +108,17 @@ abstract class InputField extends PartsField
         return $attributes;
     }
 
+    /**
+     * @param array<string, mixed> $attributes
+     */
     protected function prepareInputAttributes(array &$attributes): void {}
 
+    /**
+     * @param array<string, mixed> $attributes
+     */
     final protected function prepareIdInInputAttributes(array &$attributes): void
     {
+        /** @var string|int|null $idFromTag */
         $idFromTag = $attributes['id'] ?? null;
         if ($idFromTag !== null) {
             $this->inputIdFromTag = (string) $idFromTag;

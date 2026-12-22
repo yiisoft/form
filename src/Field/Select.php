@@ -49,7 +49,7 @@ final class Select extends InputField implements EnrichFromValidationRulesInterf
     }
 
     /**
-     * @param array $data Options data. The array keys are option values, and the array values are the corresponding
+     * @param array<array-key, string|array<array-key,string>> $data Options data. The array keys are option values, and the array values are the corresponding
      * option labels. The array can also be nested (i.e. some array values are arrays too). For each sub-array,
      * an option group will be generated whose label is the key associated with the sub-array.
      *
@@ -83,10 +83,8 @@ final class Select extends InputField implements EnrichFromValidationRulesInterf
      * ];
      * ```
      * @param bool $encode Whether option content should be HTML-encoded.
-     * @param array[] $optionsAttributes Array of option attribute sets indexed by option values from {@see $data}.
-     * @param array[] $groupsAttributes Array of group attribute sets indexed by group labels from {@see $data}.
-     *
-     * @psalm-param array<array-key, string|array<array-key,string>> $data
+     * @param array<array<string, mixed>> $optionsAttributes Array of option attribute sets indexed by option values from {@see $data}.
+     * @param array<array<string, mixed>> $groupsAttributes Array of group attribute sets indexed by group labels from {@see $data}.
      */
     public function optionsData(
         array $data,
@@ -276,13 +274,12 @@ final class Select extends InputField implements EnrichFromValidationRulesInterf
             $value = $value === null ? [] : [$value];
         }
 
-        /** @psalm-suppress MixedArgument We guess that enrichment contain correct values. */
         $selectAttributes = array_merge(
             $this->enrichment['inputAttributes'] ?? [],
             $this->getInputAttributes(),
         );
 
-        /** @psalm-var iterable<int, Stringable|scalar|BackedEnum> $value */
+        /** @var iterable<int, Stringable|scalar|BackedEnum> $value */
         return $this->select
             ->addAttributes($selectAttributes)
             ->name($this->getName())
@@ -290,6 +287,9 @@ final class Select extends InputField implements EnrichFromValidationRulesInterf
             ->render();
     }
 
+    /**
+     * @param array<string, mixed> $attributes
+     */
     protected function prepareContainerAttributes(array &$attributes): void
     {
         $this->addValidationClassToAttributes(
@@ -299,6 +299,9 @@ final class Select extends InputField implements EnrichFromValidationRulesInterf
         );
     }
 
+    /**
+     * @param array<string, mixed> $attributes
+     */
     protected function prepareInputAttributes(array &$attributes): void
     {
         $this->addInputValidationClassToAttributes(

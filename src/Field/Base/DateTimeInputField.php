@@ -162,7 +162,6 @@ abstract class DateTimeInputField extends InputField implements EnrichFromValida
             );
         }
 
-        /** @psalm-suppress MixedArgument We guess that enrichment contain correct values. */
         $inputAttributes = array_merge(
             $this->enrichment['inputAttributes'] ?? [],
             $this->getInputAttributes(),
@@ -175,6 +174,9 @@ abstract class DateTimeInputField extends InputField implements EnrichFromValida
 
     abstract protected function getInputType(): string;
 
+    /**
+     * @param array<string, mixed> $attributes
+     */
     protected function prepareContainerAttributes(array &$attributes): void
     {
         $this->addValidationClassToAttributes(
@@ -184,6 +186,9 @@ abstract class DateTimeInputField extends InputField implements EnrichFromValida
         );
     }
 
+    /**
+     * @param array<string, mixed> $attributes
+     */
     protected function prepareInputAttributes(array &$attributes): void
     {
         $this->addInputValidationClassToAttributes(

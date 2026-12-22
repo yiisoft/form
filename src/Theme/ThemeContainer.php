@@ -4,24 +4,57 @@ declare(strict_types=1);
 
 namespace Yiisoft\Form\Theme;
 
+use Yiisoft\Form\ValidationRulesEnricherInterface;
+
 use function array_key_exists;
 
+/**
+ * @phpstan-type ThemeConfig array{
+ *     containerTag?: string|null,
+ *     containerAttributes?: array<string, mixed>,
+ *     containerClass?: string|string[]|null,
+ *     useContainer?: bool|null,
+ *     template?: string|null,
+ *     templateBegin?: string|null,
+ *     templateEnd?: string|null,
+ *     shouldSetInputId?: bool|null,
+ *     inputAttributes?: array<string, mixed>,
+ *     inputClass?: string|string[]|null,
+ *     inputContainerTag?: string|null,
+ *     inputContainerAttributes?: array<string, mixed>,
+ *     inputContainerClass?: string|string[]|null,
+ *     labelClass?: string|string[]|null,
+ *     labelConfig?: array<string, mixed>,
+ *     hintClass?: string|string[]|null,
+ *     hintConfig?: array<string, mixed>,
+ *     errorClass?: string|string[]|null,
+ *     errorConfig?: array<string, mixed>,
+ *     usePlaceholder?: bool|null,
+ *     validClass?: string|null,
+ *     invalidClass?: string|null,
+ *     inputValidClass?: string|null,
+ *     inputInvalidClass?: string|null,
+ *     enrichFromValidationRules?: bool|null,
+ *     validationRulesEnricher?: ValidationRulesEnricherInterface|null,
+ *     fieldConfigs?: array<string, array<string, mixed>>
+ * }
+ */
 final class ThemeContainer
 {
     /**
-     * @psalm-var array<string,array>
+     * @var array<string, ThemeConfig>
      */
     private static array $configs = [];
 
     private static ?string $defaultConfig = null;
 
     /**
-     * @psalm-var array<string,Theme|null>
+     * @var array<string, Theme|null>
      */
     private static array $themes = [];
 
     /**
-     * @param array<string,array> $configs Array of configurations with {@see Theme::__construct()}
+     * @param array<string, ThemeConfig> $configs Array of configurations with {@see Theme::__construct()}
      * arguments indexed by name. For example:
      * ```php
      * [
@@ -66,7 +99,6 @@ final class ThemeContainer
         }
 
         if (!array_key_exists($name, self::$themes)) {
-            /** @psalm-suppress MixedArgument */
             self::$themes[$name] = array_key_exists($name, self::$configs)
                 ? new Theme(...self::$configs[$name])
                 : null;

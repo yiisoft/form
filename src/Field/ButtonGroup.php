@@ -43,8 +43,8 @@ final class ButtonGroup extends PartsField
     }
 
     /**
-     * @param array $data Array of buttons. Each button is an array with label as first element and additional
-     * name-value pairs as attributes of button.
+     * @param array<array-key, array{0?: scalar|null, ...<string, scalar|null>}> $data Array of buttons. Each button is
+     * an array with label as first element and additional name-value pairs as attributes of button.
      *
      * Example:
      * ```php
@@ -110,6 +110,9 @@ final class ButtonGroup extends PartsField
         return $new;
     }
 
+    /**
+     * @param array<string, mixed> $attributes
+     */
     public function buttonAttributes(array $attributes): self
     {
         $new = clone $this;
@@ -117,6 +120,9 @@ final class ButtonGroup extends PartsField
         return $new;
     }
 
+    /**
+     * @param array<string, mixed> $attributes
+     */
     public function addButtonAttributes(array $attributes): self
     {
         $new = clone $this;

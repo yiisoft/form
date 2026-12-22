@@ -27,6 +27,9 @@ final class Fieldset extends PartsField
         $this->tag = new FieldsetTag();
     }
 
+    /**
+     * @param array<string, mixed> $attributes
+     */
     public function legend(string|Stringable|null $content, array $attributes = []): self
     {
         $new = clone $this;
