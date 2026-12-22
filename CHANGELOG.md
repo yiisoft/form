@@ -1,18 +1,18 @@
 # Yii Form Change Log
 
-## 1.5.3 under development
+## 1.6.0 December 22, 2026
 
-- Enh #405: Add PHP 8.6 support (@vjik)
 - New #376: Allow `ButtonField` instances in `ButtonGroup::buttons()` (@Mister-42)
 - New #388: Add `beforeCheckbox()` and `afterCheckbox()` methods to `Checkbox` and `CheckboxList` fields (@vjik)
 - New #388: Add `beforeRadio()` and `afterRadio()` methods to `RadioList` field (@vjik)
+- New #399: Add `$themed` parameter to `ButtonGroup::buttonsData()` method (@Mister-42)
+- Chg #404: Replace Psalm with PHPStan (@vjik)
 - Enh #386: Bump minimal `yiisoft/html` version to `^4.2` (@vjik)
 - Enh #392: Move `.meta-storm.xml` to the project root (@Mister-42)
-- New #399: Add `$themed` parameter to `ButtonGroup::buttonsData()` method (@Mister-42)
 - Enh #402: Remove unused `yiisoft/friendly-exception` dependency (@vjik)
-- Chg #404: Replace Psalm with PHPStan (@vjik)
-- Enh #404: Narrow `BaseField::begin()` return type from `?string` to `string` (@vjik)
 - Enh #404: Narrow `PartsField::generateContent()` return type from `?string` to `string` (@vjik)
+- Enh #404: Narrow `BaseField::begin()` return type from `?string` to `string` (@vjik)
+- Enh #405: Add PHP 8.6 support (@vjik)
 
 ## 1.5.2 March 20, 2026
 
