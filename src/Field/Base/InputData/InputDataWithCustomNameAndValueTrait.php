@@ -59,9 +59,7 @@ trait InputDataWithCustomNameAndValueTrait
 
     final protected function getInputData(): InputDataInterface
     {
-        if ($this->inputData === null) {
-            $this->inputData = new InputData();
-        }
+        $this->inputData ??= new InputData();
 
         return $this->inputData;
     }
