@@ -2,6 +2,7 @@
 
 ## 1.5.3 under development
 
+- Enh #405: Add PHP 8.6 support (@vjik)
 - New #376: Allow `ButtonField` instances in `ButtonGroup::buttons()` (@Mister-42)
 - New #388: Add `beforeCheckbox()` and `afterCheckbox()` methods to `Checkbox` and `CheckboxList` fields (@vjik)
 - New #388: Add `beforeRadio()` and `afterRadio()` methods to `RadioList` field (@vjik)
