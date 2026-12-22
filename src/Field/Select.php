@@ -83,8 +83,8 @@ final class Select extends InputField implements EnrichFromValidationRulesInterf
      * ];
      * ```
      * @param bool $encode Whether option content should be HTML-encoded.
-     * @param array<array<string, mixed>> $optionsAttributes Array of option attribute sets indexed by option values from {@see $data}.
-     * @param array<array<string, mixed>> $groupsAttributes Array of group attribute sets indexed by group labels from {@see $data}.
+     * @param array<array-key, array<string, mixed>> $optionsAttributes Array of option attribute sets indexed by option values from {@see $data}.
+     * @param array<array-key, array<string, mixed>> $groupsAttributes Array of group attribute sets indexed by group labels from {@see $data}.
      */
     public function optionsData(
         array $data,

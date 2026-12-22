@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Yiisoft\Form\Field;
 
 use InvalidArgumentException;
+use Stringable;
 use Yiisoft\Form\Field\Base\ButtonField;
 use Yiisoft\Form\Field\Base\PartsField;
 use Yiisoft\Form\Theme\ThemeContainer;
@@ -43,7 +44,7 @@ final class ButtonGroup extends PartsField
     }
 
     /**
-     * @param array<array-key, array{0?: scalar|null, ...<string, scalar|null>}> $data Array of buttons. Each button is
+     * @param array<array-key, array{0?: Stringable|scalar|null, type?: string|null, ...<string, mixed>}> $data Array of buttons. Each button is
      * an array with label as first element and additional name-value pairs as attributes of button.
      *
      * Example:
@@ -99,6 +100,7 @@ final class ButtonGroup extends PartsField
                 $buttonWidget = $buttonWidget->content((string) $label);
             }
 
+            /** @var array<string, mixed> $attributes */
             $buttonTags[] = $buttonWidget
                 ->encodeContent(false)
                 ->addButtonAttributes($attributes)

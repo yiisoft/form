@@ -54,7 +54,7 @@ final class Error extends Widget
     private bool $headerEncode = true;
 
     /**
-     * @var non-empty-string
+     * @var non-empty-string|null
      */
     private ?string $errorTag = null;
 
